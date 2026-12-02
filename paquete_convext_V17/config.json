@@ -1,0 +1,60 @@
+{
+  "version": "V17",
+  "ganador": "ConvNeXt-Tiny · afinada",
+  "experimental": true,
+  "cadena_limpieza": "grounded_sam",
+  "limpieza": {
+    "lado_max": 1024,
+    "frase_bolsa": "plastic bag",
+    "frases_tapa": [
+      "white paper",
+      "cap",
+      "rubber band"
+    ],
+    "frase_hongo": "mushroom",
+    "buscar_hongos": false,
+    "hongo_micelio_frac": 0.25,
+    "tapa_area_min": 0.02,
+    "tapa_area_max": 0.45,
+    "proteger_verde": true,
+    "area_instancia_min": 0.03,
+    "iou_duplicado": 0.5,
+    "bolsa_grande_frac": 0.25,
+    "hongo_sobre_tapa_max": 0.3,
+    "contenida_min": 0.8,
+    "umbral_dino": 0.3,
+    "umbral_texto_dino": 0.25,
+    "umbral_sam3": 0.4,
+    "area_bolsa_min": 0.15,
+    "area_bolsa_max": 0.98,
+    "tapa_dilatar": 2,
+    "lado_salida": 384,
+    "version_limpieza": "v17c"
+  },
+  "umbral": 0.546868771314621,
+  "metricas_roboflow": {
+    "AUC test": 0.8544960750110151,
+    "AUC dentro de sesión": 0.8678038275208053,
+    "precisión": 0.6502519468621164,
+    "recall": 0.8558938800120591,
+    "F1": 0.7390342314200182,
+    "MCC": 0.4878488383402247
+  },
+  "metricas_produccion": {
+    "AUC producción": 0.8010197736599926,
+    "precisión": 0.8711340206185567,
+    "recall": 0.9037433155080213,
+    "F1": 0.8871391076115485
+  },
+  "diagnostico": "INESTABLE",
+  "tipo": "red",
+  "red": "convnext_tiny",
+  "familia": "afinada",
+  "pesos": [
+    "particion0.pt",
+    "particion1.pt",
+    "particion2.pt",
+    "particion3.pt",
+    "particion4.pt"
+  ]
+}

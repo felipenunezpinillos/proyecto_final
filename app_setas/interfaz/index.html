@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión de bolsas de orellana</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath d=%22M6 20c0-8 6.5-13 14-13s14 5 14 13c0 1.5-1.2 2.5-2.6 2.5H8.6C7.2 22.5 6 21.5 6 20z%22 fill=%22%23e9dcc3%22 stroke=%22%236b5a3e%22 stroke-width=%222%22/%3E%3Cpath d=%22M16 22.5h8l1.2 10c.2 1.5-.9 2.5-2.3 2.5h-5.8c-1.4 0-2.5-1-2.3-2.5z%22 fill=%22%23f6efe1%22 stroke=%22%236b5a3e%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/interfaz/estilos.css">
+</head>
+<body>
+
+<header class="barra">
+  <div class="marca">
+    <svg viewBox="0 0 40 40" class="logo" aria-hidden="true">
+      <path d="M6 20c0-8 6.5-13 14-13s14 5 14 13c0 1.5-1.2 2.5-2.6 2.5H8.6C7.2 22.5 6 21.5 6 20z" fill="#e9dcc3" stroke="#6b5a3e" stroke-width="1.6"/>
+      <path d="M16 22.5h8l1.2 10c.2 1.5-.9 2.5-2.3 2.5h-5.8c-1.4 0-2.5-1-2.3-2.5z" fill="#f6efe1" stroke="#6b5a3e" stroke-width="1.6"/>
+    </svg>
+    <div>
+      <h1>Revisión de bolsas de orellana</h1>
+      <p class="sub">Ayuda a encontrar bolsas con moho (contaminadas) a partir de una foto</p>
+    </div>
+  </div>
+  <div id="estado" class="estado cargando"><span class="punto"></span><span id="estadoTxt">Preparando…</span></div>
+</header>
+
+<div id="avisoSimulado" class="aviso-simulado oculto">
+  MODO DE PRUEBA: el modelo no está cargado y los resultados son <b>inventados</b>. No los use para decidir.
+</div>
+
+<div id="cargando" class="cargando-panel">
+  <div class="girador"></div>
+  <div>
+    <b>Preparando el sistema</b>
+    <p id="cargandoTxt">Un momento…</p>
+    <p class="tenue">Mientras tanto, puede leer la pestaña «Cómo usar».</p>
+  </div>
+</div>
+
+<nav class="pestanas" role="tablist">
+  <button class="pestana activa" data-p="una" role="tab">Revisar bolsas</button>
+  <button class="pestana" data-p="varias" role="tab">Foto con varias bolsas</button>
+  <button class="pestana" data-p="ayuda" role="tab">Cómo usar</button>
+</nav>
+
+<main>
+  <!-- ======================= UNA BOLSA POR FOTO ======================= -->
+  <section id="p-una" class="panel activo">
+    <p class="intro">Suba <b>una foto por bolsa</b>. Puede elegir muchas fotos a la vez: el sistema las ordena
+      <b>de mayor a menor riesgo</b> para que revise primero las más sospechosas.</p>
+
+    <label class="zona" id="zonaUna">
+      <input type="file" id="archivosUna" accept="image/*,.heic,.heif" multiple hidden>
+      <svg viewBox="0 0 24 24" class="icono-zona"><path d="M4 7h3l2-2h6l2 2h3v12H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span class="zona-titulo">Arrastre aquí las fotos o haga clic para elegirlas</span>
+      <span class="tenue">JPG o PNG · una bolsa por foto, de cerca y en el centro</span>
+    </label>
+
+    <div id="progresoUna" class="progreso oculto"><div class="barra-prog"><div id="progBarUna"></div></div><span id="progTxtUna"></span></div>
+
+    <div id="resumenUna" class="resumen oculto">
+      <div class="conteos">
+        <span class="chip chip-total"><b id="nTotal">0</b> revisadas</span>
+        <span class="chip chip-contaminada"><b id="nCont">0</b> contaminadas</span>
+        <span class="chip chip-dudosa"><b id="nDud">0</b> dudosas</span>
+        <span class="chip chip-sana"><b id="nSana">0</b> sanas</span>
+        <span class="chip chip-fallo oculto" id="chipFallo"><b id="nFallo">0</b> para repetir</span>
+      </div>
+      <div class="acciones">
+        <button id="btnCsv" class="btn">Descargar resumen (Excel)</button>
+        <button id="btnLimpiarUna" class="btn btn-sec">Empezar de nuevo</button>
+      </div>
+    </div>
+    <p id="ordenNota" class="tenue oculto">Ordenadas de mayor a menor riesgo: revise primero las de arriba.</p>
+    <div id="listaUna" class="lista"></div>
+  </section>
+
+  <!-- ======================= VARIAS BOLSAS ======================= -->
+  <section id="p-varias" class="panel">
+    <p class="intro">Suba <b>una foto</b> donde se vean varias bolsas. El sistema las encuentra, las numera y dice cuáles revisar.</p>
+    <label class="zona" id="zonaVarias">
+      <input type="file" id="archivoVarias" accept="image/*,.heic,.heif" hidden>
+      <svg viewBox="0 0 24 24" class="icono-zona"><rect x="3" y="6" width="5" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="9.5" y="6" width="5" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="16" y="6" width="5" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span class="zona-titulo">Arrastre aquí la foto o haga clic para elegirla</span>
+      <span class="tenue">Funciona mejor con pocas bolsas grandes (2 a 6) que con un estante lleno</span>
+    </label>
+    <div id="progresoVarias" class="progreso oculto"><div class="barra-prog indet"><div></div></div><span id="progTxtVarias">Buscando y revisando las bolsas…</span></div>
+    <div id="resVarias"></div>
+  </section>
+
+  <!-- ======================= AYUDA ======================= -->
+  <section id="p-ayuda" class="panel">
+    <div class="ayuda">
+      <div class="tarjeta">
+        <h2>1 · Cómo tomar la foto</h2>
+        <ul>
+          <li><b>Una bolsa por foto</b>, en el centro y ocupando casi toda la imagen.</li>
+          <li><b>Desde arriba o en diagonal</b>, como si la bolsa estuviera sobre una mesa. Así se tomaron las fotos con que aprendió el sistema.</li>
+          <li><b>Buena luz</b>, sin flash directo ni sombras fuertes.</li>
+          <li>Tome todas las fotos <b>siempre de la misma forma</b> (misma distancia y ángulo).</li>
+          <li>Si la bolsa ya tiene <b>setas formadas</b>, no use el sistema: está pensado para bolsas en incubación.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h2>2 · Cómo leer el resultado</h2>
+        <div class="leyenda"><span class="sello s-contaminada">Contaminada</span><p>Hay señales de moho. Sepárela y revísela; si lo confirma, retírela.</p></div>
+        <div class="leyenda"><span class="sello s-dudosa">Dudosa</span><p>El sistema no está seguro. Revísela usted a mano.</p></div>
+        <div class="leyenda"><span class="sello s-sana">Sana</span><p>No se ven señales de contaminación.</p></div>
+        <div class="leyenda"><span class="sello s-repetir">Repita la foto</span><p>No se encontró la bolsa en la foto. Tómela de nuevo, de cerca y con la bolsa en el centro.</p></div>
+        <p>La <b>barra de riesgo</b> muestra qué tan cerca está la bolsa de considerarse contaminada. <b>No es un porcentaje</b> de probabilidad.</p>
+        <p>La imagen <b>«Lo que miró el sistema»</b> muestra la bolsa sin fondo y sin tapa (en gris). Si allí no aparece la bolsa completa, repita la foto.</p>
+      </div>
+      <div class="tarjeta importante">
+        <h2>3 · Lo que debe saber</h2>
+        <ul>
+          <li>El sistema <b>apoya su revisión, no la reemplaza</b>. La decisión de retirar una bolsa es suya.</li>
+          <li>En pruebas con fotos de otra finca encontró cerca de <b>8 de cada 10 bolsas contaminadas</b> y marcó por error algo más de <b>1 de cada 10 sanas</b>. En esta finca todavía no se ha medido.</li>
+          <li>Puede fallar con contaminación muy temprana, poco visible, o con objetos verdes sobre la bolsa (ligas, cintas, marcas).</li>
+          <li id="privacidad">Las fotos <b>no salen de este computador</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tenue tecnico-pie" id="pieTecnico"></p>
+  </section>
+</main>
+
+<footer>Esta herramienta apoya la revisión de las bolsas. La decisión final es del operario.</footer>
+
+<div id="toast" class="toast oculto"></div>
+<script src="/interfaz/app.js"></script>
+</body>
+</html>

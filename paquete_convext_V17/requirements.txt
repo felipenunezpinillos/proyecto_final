@@ -1,0 +1,7 @@
+torch
+torchvision
+transformers>=4.57
+pillow
+numpy
+scipy
+opencv-python-headless

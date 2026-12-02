@@ -1,0 +1,9 @@
+torch
+torchvision
+transformers>=4.57
+pillow
+pillow-heif
+numpy
+scipy
+opencv-python-headless
+flask
